@@ -9,7 +9,12 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.90.0",
+    "googleapis": "^171.4.0",
     "next": "16.2.4",
+    "next-auth": "^4.24.14",
+    "node-cron": "^4.2.1",
+    "nodemailer": "^7.0.13",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },

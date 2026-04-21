@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-on-background: #e1e2ec;
+  --color-on-secondary: #003824;
+  --color-surface-bright: #363941;
+  --color-primary-fixed: #d8e2ff;
+  --color-surface-container-low: #191b23;
+  --color-primary-fixed-dim: #adc6ff;
+  --color-primary: #adc6ff;
+  --color-surface: #10131a;
+  --color-on-secondary-fixed: #002113;
+  --color-on-primary-fixed-variant: #004395;
+  --color-on-primary-container: #00285d;
+  --color-tertiary-fixed: #ffdcc6;
+  --color-surface-container-high: #272a31;
+  --color-on-tertiary-fixed: #311400;
+  --color-on-surface-variant: #c2c6d6;
+  --color-outline-variant: #424754;
+  --color-inverse-on-surface: #2e3038;
+  --color-on-primary-fixed: #001a42;
+  --color-on-error-container: #ffdad6;
+  --color-surface-container-lowest: #0b0e15;
+  --color-secondary-container: #00a572;
+  --color-on-primary: #002e6a;
+  --color-surface-variant: #32353c;
+  --color-tertiary: #ffb786;
+  --color-surface-container-highest: #32353c;
+  --color-inverse-surface: #e1e2ec;
+  --color-error-container: #93000a;
+  --color-secondary-fixed-dim: #4edea3;
+  --color-tertiary-container: #df7412;
+  --color-outline: #8c909f;
+  --color-inverse-primary: #005ac2;
+  --color-on-error: #690005;
+  --color-secondary-fixed: #6ffbbe;
+  --color-on-secondary-container: #00311f;
+  --color-surface-container: #1d2027;
+  --color-tertiary-fixed-dim: #ffb786;
+  --color-background: #10131a;
+  --color-on-surface: #e1e2ec;
+  --color-on-tertiary: #502400;
+  --color-on-tertiary-container: #461f00;
+  --color-surface-dim: #10131a;
+  --color-error: #ffb4ab;
+  --color-surface-tint: #adc6ff;
+  --color-on-tertiary-fixed-variant: #723600;
+  --color-secondary: #4edea3;
+  --color-primary-container: #4d8eff;
+  --color-on-secondary-fixed-variant: #005236;
+
+  --spacing-lg: 24px;
+  --spacing-md: 16px;
+  --spacing-sm: 8px;
+  --spacing-container-max: 1440px;
+  --spacing-gutter: 20px;
+  --spacing-xs: 4px;
+  --spacing-xl: 32px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer utilities {
+  .text-h1 { font-size: 32px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 700; }
+  .text-h2 { font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 600; }
+  .text-h3 { font-size: 20px; line-height: 1.4; letter-spacing: -0.01em; font-weight: 600; }
+  .text-body-lg { font-size: 16px; line-height: 1.6; letter-spacing: 0; font-weight: 400; }
+  .text-body-sm { font-size: 14px; line-height: 1.5; letter-spacing: 0; font-weight: 400; }
+  .text-button { font-size: 14px; line-height: 1; letter-spacing: 0; font-weight: 500; }
+  .text-label-caps { font-size: 12px; line-height: 1; letter-spacing: 0.05em; font-weight: 600; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  .font-h1, .font-h2, .font-h3, .font-body-lg, .font-body-sm, .font-button, .font-label-caps {
+    font-family: 'Inter', sans-serif;
   }
 }
 
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-on-background);
+  font-family: 'Inter', sans-serif;
 }

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HireIQ - Main Pipeline Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-background": "#e1e2ec",
+                        "on-secondary": "#003824",
+                        "surface-bright": "#363941",
+                        "primary-fixed": "#d8e2ff",
+                        "surface-container-low": "#191b23",
+                        "primary-fixed-dim": "#adc6ff",
+                        "primary": "#adc6ff",
+                        "surface": "#10131a",
+                        "on-secondary-fixed": "#002113",
+                        "on-primary-fixed-variant": "#004395",
+                        "on-primary-container": "#00285d",
+                        "tertiary-fixed": "#ffdcc6",
+                        "surface-container-high": "#272a31",
+                        "on-tertiary-fixed": "#311400",
+                        "on-surface-variant": "#c2c6d6",
+                        "outline-variant": "#424754",
+                        "inverse-on-surface": "#2e3038",
+                        "on-primary-fixed": "#001a42",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-lowest": "#0b0e15",
+                        "secondary-container": "#00a572",
+                        "on-primary": "#002e6a",
+                        "surface-variant": "#32353c",
+                        "tertiary": "#ffb786",
+                        "surface-container-highest": "#32353c",
+                        "inverse-surface": "#e1e2ec",
+                        "error-container": "#93000a",
+                        "secondary-fixed-dim": "#4edea3",
+                        "tertiary-container": "#df7412",
+                        "outline": "#8c909f",
+                        "inverse-primary": "#005ac2",
+                        "on-error": "#690005",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-secondary-container": "#00311f",
+                        "surface-container": "#1d2027",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "background": "#10131a",
+                        "on-surface": "#e1e2ec",
+                        "on-tertiary": "#502400",
+                        "on-tertiary-container": "#461f00",
+                        "surface-dim": "#10131a",
+                        "error": "#ffb4ab",
+                        "surface-tint": "#adc6ff",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "secondary": "#4edea3",
+                        "primary-container": "#4d8eff",
+                        "on-secondary-fixed-variant": "#005236"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "lg": "24px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "container-max": "1440px",
+                        "gutter": "20px",
+                        "xs": "4px",
+                        "xl": "32px"
+                    },
+                    fontFamily: {
+                        "h3": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "button": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h1": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "h2": ["Inter"]
+                    },
+                    fontSize: {
+                        "h3": ["20px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "button": ["14px", { "lineHeight": "1", "letterSpacing": "0", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }],
+                        "h1": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "h2": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-sm text-body-sm flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen flex flex-col py-6 w-64 border-r border-slate-800 bg-slate-950 font-inter text-sm transition-all duration-200 z-40 hidden md:flex">
+<div class="px-6 mb-8 flex items-center space-x-3">
+<div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center text-on-primary-container font-black">H</div>
+<div>
+<h1 class="text-lg font-bold text-white leading-none">HireIQ</h1>
+<span class="text-[10px] text-slate-500 uppercase tracking-widest">Automation Suite</span>
+</div>
+</div>
+<div class="px-6 mb-6">
+<button class="w-full py-2 px-4 bg-primary text-on-primary font-button text-button rounded-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span> New Pipeline
+            </button>
+</div>
+<nav class="flex-1 flex flex-col space-y-1 px-4">
+<!-- Active Tab -->
+<a class="flex items-center px-4 py-3 rounded-lg bg-slate-900 text-blue-400 font-bold border-r-2 border-blue-500 hover:bg-slate-900" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+                Dashboard
+            </a>
+<!-- Inactive Tabs -->
+<a class="flex items-center px-4 py-3 rounded-lg text-slate-500 hover:text-slate-300 hover:bg-slate-900" href="#">
+<span class="material-symbols-outlined mr-3">account_tree</span>
+                Pipeline
+            </a>
+<a class="flex items-center px-4 py-3 rounded-lg text-slate-500 hover:text-slate-300 hover:bg-slate-900" href="#">
+<span class="material-symbols-outlined mr-3">group</span>
+                Talent
+            </a>
+<a class="flex items-center px-4 py-3 rounded-lg text-slate-500 hover:text-slate-300 hover:bg-slate-900" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+                Settings
+            </a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-64 w-full">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-8 h-16 docked full-width top-0 border-b border-slate-800 bg-slate-950 font-inter text-sm antialiased sticky z-30">
+<div class="flex items-center gap-6">
+<span class="md:hidden text-xl font-black tracking-tight text-blue-500">HireIQ</span>
+<nav class="flex space-x-6">
+<a class="text-blue-400 font-semibold active:scale-95 duration-200" href="#">Pipeline Status</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-full border border-outline-variant/50">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-xs text-on-surface-variant font-medium">Live - syncing every 15 min</span>
+</div>
+<button class="px-4 py-1.5 text-blue-500 hover:bg-slate-900 transition-colors rounded-lg font-button text-button flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">sync</span> Sync Now
+                </button>
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="professional headshot of a smiling man in a dark tailored suit against a neutral grey studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMtD1olPHtOmS4hd0u9WFCy55V-t9rMb5ts6uCn2-31vnGrj1jV2vbUFh0-a4jMRUS5O8wU7RuAerMSVdofxc222ki2AEs8LrjDiNxgGCzuwMWdJ0WIUGszfnXFXm1ojexx6RyHe4fupKbCdfRJexXl4d3pIXxjhbWWqgvFknB4t5euEPCjb9t6iv0K282eKxvHd82_ZiqvNYP28-IUXEHf5XROU5aHZmhocGmD_PVn4OLaEKDe1nyvOTi8AtsXmSJ9BGVqAlwLvA"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 p-xl w-full max-w-container-max mx-auto space-y-xl">
+<!-- PIPELINE VISUALIZATION -->
+<section class="bg-surface-container border border-outline-variant rounded-xl p-lg flex items-center justify-between relative overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
+<!-- Decorative background elements -->
+<div class="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent opacity-50 pointer-events-none"></div>
+<!-- Line connections -->
+<div class="absolute top-1/2 left-[10%] right-[10%] h-[2px] -translate-y-1/2 border-t-2 border-dashed border-outline-variant z-0 flex justify-between items-center px-12">
+<div class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(173,198,255,0.8)]"></div>
+<div class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(173,198,255,0.8)]"></div>
+<div class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(173,198,255,0.8)]"></div>
+</div>
+<!-- Nodes -->
+<div class="flex items-center justify-between w-full z-10 relative">
+<!-- Node 1 -->
+<div class="bg-surface-container-high border border-outline-variant rounded-lg p-4 w-48 text-center shadow-lg transition-transform hover:-translate-y-1 duration-200">
+<div class="w-10 h-10 mx-auto bg-surface-variant rounded-full flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-on-surface">mail</span>
+</div>
+<h4 class="font-button text-button text-on-surface mb-1">Gmail Inbox</h4>
+<div class="flex items-center justify-center gap-1.5 text-xs mb-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="text-secondary font-medium">Connected</span>
+</div>
+<p class="text-xs text-on-surface-variant">847 scanned</p>
+</div>
+<!-- Node 2 -->
+<div class="bg-surface-container-high border border-primary/30 rounded-lg p-4 w-48 text-center shadow-lg transition-transform hover:-translate-y-1 duration-200 relative overflow-hidden">
+<div class="absolute inset-0 bg-primary/5 pointer-events-none"></div>
+<div class="w-10 h-10 mx-auto bg-primary-container/20 rounded-full flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-primary">memory</span>
+</div>
+<h4 class="font-button text-button text-on-surface mb-1">Extract Job Data</h4>
+<div class="flex items-center justify-center gap-1.5 text-xs mb-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="text-secondary font-medium">Active</span>
+</div>
+<p class="text-xs text-on-surface-variant">23 applications found</p>
+</div>
+<!-- Node 3 -->
+<div class="bg-surface-container-high border border-outline-variant rounded-lg p-4 w-48 text-center shadow-lg transition-transform hover:-translate-y-1 duration-200">
+<div class="w-10 h-10 mx-auto bg-surface-variant rounded-full flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-secondary">table_view</span>
+</div>
+<h4 class="font-button text-button text-on-surface mb-1">Google Sheets</h4>
+<div class="flex items-center justify-center gap-1.5 text-xs mb-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="text-secondary font-medium">Synced</span>
+</div>
+<p class="text-xs text-on-surface-variant">23 rows written</p>
+</div>
+<!-- Node 4 -->
+<div class="bg-surface-container-high border border-outline-variant rounded-lg p-4 w-48 text-center shadow-lg transition-transform hover:-translate-y-1 duration-200 opacity-80">
+<div class="w-10 h-10 mx-auto bg-surface-variant rounded-full flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-tertiary">summarize</span>
+</div>
+<h4 class="font-button text-button text-on-surface mb-1">Daily Summary</h4>
+<div class="flex items-center justify-center gap-1.5 text-xs mb-2">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="text-tertiary font-medium">Scheduled</span>
+</div>
+<p class="text-xs text-on-surface-variant">Next: 6:00 PM</p>
+</div>
+</div>
+</section>
+<!-- TWO COLUMN LAYOUT -->
+<div class="grid grid-cols-1 lg:grid-cols-[55%_45%] gap-xl">
+<!-- LEFT COLUMN: Extracted Applications Feed -->
+<section class="flex flex-col space-y-md">
+<div class="flex items-center justify-between mb-2">
+<h2 class="font-h2 text-h2 text-on-surface">Extracted Applications Feed <span class="text-outline font-normal text-lg">(23)</span></h2>
+</div>
+<!-- Filters -->
+<div class="flex gap-2 mb-4 overflow-x-auto pb-2 scrollbar-hide">
+<button class="px-4 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-caps text-label-caps whitespace-nowrap">All</button>
+<button class="px-4 py-1.5 rounded-full border border-outline-variant text-on-surface-variant hover:bg-surface-variant font-label-caps text-label-caps whitespace-nowrap transition-colors">Applied</button>
+<button class="px-4 py-1.5 rounded-full border border-outline-variant text-on-surface-variant hover:bg-surface-variant font-label-caps text-label-caps whitespace-nowrap transition-colors">Interview</button>
+<button class="px-4 py-1.5 rounded-full border border-outline-variant text-on-surface-variant hover:bg-surface-variant font-label-caps text-label-caps whitespace-nowrap transition-colors">Rejected</button>
+</div>
+<!-- Feed List -->
+<div class="space-y-4">
+<!-- Card 1 -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6 hover:-translate-y-1 hover:border-primary/50 transition-all duration-200 group relative">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-surface-bright flex items-center justify-center text-white font-bold border border-outline-variant">Z</div>
+<div>
+<h3 class="font-h3 text-h3 text-white leading-tight">Zepto</h3>
+<span class="text-on-surface-variant font-body-sm text-body-sm">Senior Product Manager</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded bg-secondary-container/20 text-secondary font-label-caps text-label-caps border border-secondary/20">Applied</span>
+<span class="text-outline text-xs">2h ago</span>
+</div>
+</div>
+<p class="text-on-surface-variant italic text-sm mb-4">"Your application for Senior Product Manager has been received"</p>
+<div class="flex justify-end opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-4 py-2 border border-outline-variant rounded-lg text-on-surface hover:bg-surface-variant font-button text-button transition-colors">View Email</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6 hover:-translate-y-1 hover:border-primary/50 transition-all duration-200 group relative">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-surface-bright flex items-center justify-center text-white font-bold border border-outline-variant">S</div>
+<div>
+<h3 class="font-h3 text-h3 text-white leading-tight">Swiggy</h3>
+<span class="text-on-surface-variant font-body-sm text-body-sm">Lead UX Designer</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded bg-tertiary-container/20 text-tertiary font-label-caps text-label-caps border border-tertiary/20">Interview</span>
+<span class="text-outline text-xs">Yesterday</span>
+</div>
+</div>
+<p class="text-on-surface-variant italic text-sm mb-4">"Invitation to Interview: Lead UX Designer position"</p>
+<div class="flex justify-end opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-4 py-2 border border-outline-variant rounded-lg text-on-surface hover:bg-surface-variant font-button text-button transition-colors">View Email</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-6 hover:-translate-y-1 hover:border-primary/50 transition-all duration-200 group relative">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-surface-bright flex items-center justify-center text-white font-bold border border-outline-variant">C</div>
+<div>
+<h3 class="font-h3 text-h3 text-white leading-tight">Cred</h3>
+<span class="text-on-surface-variant font-body-sm text-body-sm">Frontend Engineer</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded bg-secondary-container/20 text-secondary font-label-caps text-label-caps border border-secondary/20">Applied</span>
+<span class="text-outline text-xs">2 days ago</span>
+</div>
+</div>
+<p class="text-on-surface-variant italic text-sm mb-4">"Thank you for applying to Cred"</p>
+<div class="flex justify-end opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-4 py-2 border border-outline-variant rounded-lg text-on-surface hover:bg-surface-variant font-button text-button transition-colors">View Email</button>
+</div>
+</div>
+</div>
+</section>
+<!-- RIGHT COLUMN: Stats & Preview -->
+<section class="space-y-xl">
+<!-- Stats Grid -->
+<div>
+<h2 class="font-h3 text-h3 text-on-surface mb-4">Extraction Stats</h2>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container border border-outline-variant rounded-xl p-5 flex flex-col justify-between">
+<span class="text-outline font-label-caps text-label-caps mb-2">Total Scanned</span>
+<div class="font-h1 text-h1 text-white">847</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-xl p-5 flex flex-col justify-between">
+<span class="text-outline font-label-caps text-label-caps mb-2">Detected</span>
+<div class="font-h1 text-h1 text-primary">23</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-xl p-5 flex flex-col justify-between">
+<span class="text-outline font-label-caps text-label-caps mb-2">Success Rate</span>
+<div class="flex items-end gap-3">
+<div class="font-h2 text-h2 text-white">2.7%</div>
+<div class="flex-1 h-1.5 bg-surface-variant rounded-full mb-2 overflow-hidden">
+<div class="w-[2.7%] h-full bg-primary rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant rounded-xl p-5 flex flex-col justify-between">
+<span class="text-outline font-label-caps text-label-caps mb-2">Last Run</span>
+<div class="font-h2 text-h2 text-white">2m ago</div>
+</div>
+</div>
+</div>
+<!-- Google Sheet Preview -->
+<div class="bg-surface-container border border-outline-variant rounded-xl overflow-hidden flex flex-col">
+<div class="p-5 border-b border-outline-variant flex justify-between items-center bg-surface-container-high">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">table_view</span>
+<h3 class="font-h3 text-h3 text-on-surface text-base">Google Sheet Preview</h3>
+</div>
+<a class="text-primary hover:text-primary-fixed-dim text-sm flex items-center gap-1 transition-colors" href="#">
+                                Open Sheet <span class="material-symbols-outlined text-[16px]">north_east</span>
+</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant/50">
+<th class="px-5 py-3 text-xs font-semibold text-outline uppercase tracking-wider">Company</th>
+<th class="px-5 py-3 text-xs font-semibold text-outline uppercase tracking-wider">Role</th>
+<th class="px-5 py-3 text-xs font-semibold text-outline uppercase tracking-wider">Status</th>
+<th class="px-5 py-3 text-xs font-semibold text-outline uppercase tracking-wider">Date</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30 text-sm">
+<tr class="hover:bg-surface-bright/30 transition-colors">
+<td class="px-5 py-3 font-medium text-white">Zepto</td>
+<td class="px-5 py-3 text-on-surface-variant">Sr PM</td>
+<td class="px-5 py-3"><span class="text-secondary">Applied</span></td>
+<td class="px-5 py-3 text-outline">Oct 24</td>
+</tr>
+<tr class="hover:bg-surface-bright/30 transition-colors">
+<td class="px-5 py-3 font-medium text-white">Swiggy</td>
+<td class="px-5 py-3 text-on-surface-variant">Lead UX</td>
+<td class="px-5 py-3"><span class="text-tertiary">Interview</span></td>
+<td class="px-5 py-3 text-outline">Oct 23</td>
+</tr>
+<tr class="hover:bg-surface-bright/30 transition-colors">
+<td class="px-5 py-3 font-medium text-white">Cred</td>
+<td class="px-5 py-3 text-on-surface-variant">Frontend Eng</td>
+<td class="px-5 py-3"><span class="text-secondary">Applied</span></td>
+<td class="px-5 py-3 text-outline">Oct 22</td>
+</tr>
+<tr class="hover:bg-surface-bright/30 transition-colors">
+<td class="px-5 py-3 font-medium text-white">Stripe</td>
+<td class="px-5 py-3 text-on-surface-variant">Staff Eng</td>
+<td class="px-5 py-3"><span class="text-error">Rejected</span></td>
+<td class="px-5 py-3 text-outline">Oct 20</td>
+</tr>
+<tr class="hover:bg-surface-bright/30 transition-colors">
+<td class="px-5 py-3 font-medium text-white">Notion</td>
+<td class="px-5 py-3 text-on-surface-variant">Product Des</td>
+<td class="px-5 py-3"><span class="text-secondary">Applied</span></td>
+<td class="px-5 py-3 text-outline">Oct 19</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-outline-variant bg-surface-container-low flex justify-center">
+<button class="text-on-surface hover:text-white font-button text-button transition-colors px-4 py-2 hover:bg-surface-variant rounded-lg">View Full Sheet</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Floating Action Button -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-[0_0_20px_rgba(173,198,255,0.4)] flex items-center justify-center hover:scale-105 hover:bg-primary-fixed transition-all z-50 group border border-primary-fixed/50">
+<span class="material-symbols-outlined text-[28px] group-hover:rotate-90 transition-transform duration-300">add</span>
+</button>
+</body></html>
